@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 5s        # Soal minta 5s karena fluktuasi Spiral Power cepat
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: 'gurren-lagann-core'        # Nama job sesuai soal
+    static_configs:
+      - targets: ['node-exporter:9100']   # Nama service node-exporter di docker network

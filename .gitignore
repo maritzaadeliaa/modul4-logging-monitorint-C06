@@ -1,0 +1,9 @@
+# Docker
+.docker/
+data/
+prometheus_data/
+grafana_data/
+
+# OS
+.DS_Store
+Thumbs.db
