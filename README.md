@@ -16,18 +16,16 @@ Buka browser → http://localhost:9090
 Klik menu Status → Targets
 Pastikan target gurren-lagann-core berstatus UP ✅
 
-![Ilustrasi target UP di Prometheus]
-
 Kalau masih UNKNOWN atau DOWN, tunggu 10–15 detik lalu refresh. Prometheus butuh waktu beberapa detik setelah pertama jalan.
 
 Login ke Grafana
 
-Buka browser → http://localhost:3000
+Buka browser → `http://localhost:3000`
 Masukkan credentials:
-
+```
 Username: simon
 Password: gigadrillbreaker
-
+```
 
 Klik Log in
 
@@ -39,7 +37,7 @@ Klik Add new data source
 Pilih Prometheus
 Pada kolom Prometheus server URL, isi:
 
-   http://prometheus:9090
+  ``` http://prometheus:9090```
 
 Gunakan nama container prometheus, bukan localhost, karena Grafana dan Prometheus berada di Docker network yang sama (dai-gurren-network)
 
@@ -62,10 +60,10 @@ Klik Add visualization
 Pilih data source Prometheus
 Di bagian bawah, pastikan mode Code aktif (bukan Builder) — klik tombol Code di pojok kanan query editor
 Masukkan query PromQL berikut:
-
+```
 promql100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100)
-
-Penjelasan query: Metrik node_cpu_seconds_total{mode="idle"} adalah waktu CPU dalam keadaan idle. Kita hitung rate-nya lalu kurangi dari 100 untuk mendapatkan persentase CPU yang digunakan.
+```
+> Penjelasan query: Metrik node_cpu_seconds_total{mode="idle"} adalah waktu CPU dalam keadaan idle. Kita hitung rate-nya lalu kurangi dari 100 untuk mendapatkan persentase CPU yang digunakan.
 
 
 Klik Run queries untuk memastikan data muncul
@@ -78,10 +76,10 @@ Klik Apply (pojok kanan atas)
 Klik Add visualization lagi
 Pilih data source Prometheus
 Aktifkan mode Code, lalu masukkan query:
-
+```
 promql(1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100
-
-Penjelasan query: node_memory_MemAvailable_bytes adalah memori yang masih tersedia. Dibagi total memori (MemTotal) lalu dikurangi dari 1 untuk mendapat persentase memori yang terpakai.
+```
+> Penjelasan query: node_memory_MemAvailable_bytes adalah memori yang masih tersedia. Dibagi total memori (MemTotal) lalu dikurangi dari 1 untuk mendapat persentase memori yang terpakai.
 
 
 Klik Run queries
@@ -102,8 +100,9 @@ bash# Matikan semua container
 docker compose down
 
 # Nyalakan kembali
+```
 docker compose up -d
-
+```
 Setelah semua container kembali Up, buka lagi:
 
 http://localhost:3000 → Login dengan simon / gigadrillbreaker
